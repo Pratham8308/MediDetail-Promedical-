@@ -1,0 +1,193 @@
+@import "tailwindcss";
+
+@layer base {
+  html {
+    -webkit-tap-highlight-color: transparent;
+    -webkit-touch-callout: none;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    touch-action: manipulation;
+    scroll-behavior: smooth;
+    overscroll-behavior: none;
+    overflow-x: clip;
+  }
+
+  body {
+    overscroll-behavior: none;
+    overflow-x: clip;
+    -webkit-overflow-scrolling: touch;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+
+  button, a, [role="button"] {
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  /* Allow text selection in inputs and notes */
+  input, textarea, [contenteditable="true"] {
+    user-select: text;
+    -webkit-user-select: text;
+  }
+}
+
+/* Tablet GPU hardware-accelerated animations */
+.gpu-smooth {
+  transform: translate3d(0, 0, 0);
+  backface-visibility: hidden;
+  perspective: 1000px;
+  will-change: transform, opacity;
+}
+
+/* 120Hz/60Hz high-performance list rendering (bypasses off-screen rendering) */
+.list-contain {
+  content-visibility: auto;
+  contain-intrinsic-size: 1px 110px;
+}
+
+/* Smooth spring easing for slides and drawers */
+.tablet-spring {
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.smooth-swipe {
+  transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1), opacity 200ms ease;
+  will-change: transform, opacity;
+}
+
+/* Buttery tap feedback for tablet buttons */
+.tap-bounce {
+  transition: transform 90ms cubic-bezier(0.2, 0.8, 0.4, 1), box-shadow 90ms ease;
+}
+.tap-bounce:active {
+  transform: scale(0.97);
+}
+
+/* Crisp 4K / Retina image rendering without low-res GPU layer rasterization */
+.retina-img {
+  image-rendering: auto;
+}
+
+/* Hide scrollbars cleanly for tablet ribbons while retaining native momentum scrolling */
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Full-screen App Opening Logo Splash Animation (compositor-only GPU transforms) */
+@keyframes splashLogoEnter {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 22px, 0) scale(0.84);
+  }
+  60% {
+    opacity: 1;
+    transform: translate3d(0, -3px, 0) scale(1.02);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes splashTitleEnter {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes splashRingExpand {
+  0% {
+    opacity: 0;
+    transform: scale(0.72);
+  }
+  35% {
+    opacity: 0.42;
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.42);
+  }
+}
+
+@keyframes splashSheenSweep {
+  0% {
+    opacity: 0;
+    transform: translate3d(-140%, 0, 0) skewX(-18deg);
+  }
+  20% {
+    opacity: 0.65;
+  }
+  80% {
+    opacity: 0.65;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(240%, 0, 0) skewX(-18deg);
+  }
+}
+
+@keyframes splashProgressFill {
+  0% {
+    transform: scaleX(0);
+  }
+  100% {
+    transform: scaleX(1);
+  }
+}
+
+.splash-logo-enter {
+  animation: splashLogoEnter 760ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  will-change: transform, opacity;
+}
+
+.splash-title-enter {
+  opacity: 0;
+  animation: splashTitleEnter 560ms cubic-bezier(0.16, 1, 0.3, 1) 340ms forwards;
+  will-change: transform, opacity;
+}
+
+.splash-ring-1 {
+  animation: splashRingExpand 1650ms cubic-bezier(0.16, 1, 0.3, 1) 120ms forwards;
+  will-change: transform, opacity;
+}
+
+.splash-ring-2 {
+  animation: splashRingExpand 1650ms cubic-bezier(0.16, 1, 0.3, 1) 420ms forwards;
+  will-change: transform, opacity;
+}
+
+.splash-sheen {
+  animation: splashSheenSweep 950ms cubic-bezier(0.22, 1, 0.36, 1) 620ms forwards;
+  will-change: transform, opacity;
+}
+
+.splash-progress-fill {
+  transform-origin: left center;
+  animation: splashProgressFill 1750ms cubic-bezier(0.22, 1, 0.36, 1) 120ms forwards;
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .splash-logo-enter,
+  .splash-title-enter,
+  .splash-ring-1,
+  .splash-ring-2,
+  .splash-sheen,
+  .splash-progress-fill {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+

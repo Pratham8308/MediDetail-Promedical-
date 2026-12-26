@@ -1,0 +1,8 @@
+{
+  "name": "MediDetail Pro - Medical Detailing & Doctor CRM",
+  "description": "Oasis Biotech field force detailing and doctor CRM application for medical representatives to detail pharmaceutical products to healthcare professionals, manage doctor CRM with birthday reminders, log clinic calls, and monitor territory analytics.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
